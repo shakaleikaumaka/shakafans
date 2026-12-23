@@ -300,7 +300,7 @@
 
   /* ═══ 7 · STATE + RENDER ════════════════════════════════════════════════════════════════════════════════════════════ */
   var UI = null;                                                            // the one open instance {root, body, fx, S, close()}
-  var CHIPS = [5, 10, 20, 50];
+  var CHIPS = [1, 10, 100];   // the law (PHONE WALLET + CORS LAW, Shaka 28 Nov 2026): $1 · $10 · $100 + custom, default $10
 
   function instance(opts, mode) {
     if (opts.pending === true) opts.pending = pending(opts.surface || 'fountain');
