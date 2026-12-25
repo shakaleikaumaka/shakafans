@@ -31,7 +31,8 @@
   // this is the gift-rail Worker's Base lane: same x402 request/reply shapes, CORS on, payee/asset/amount pinned (oso-gift-rail v1.1).
   var FACILITATOR = 'https://gift-rail.opensourceorchestra.org/base';
   var RESOURCE = 'https://shakaleikaumaka.com/x402-bless.json';
-  var HEDERA = '0.0.11347291';                                              // HBAR, by hand (already on the gift rail)
+  // Hedera: OFF until Shaka names a MAINNET account (25 Dec 2026 — the old payee number exists only on Hedera TESTNET;
+  // on mainnet it is unissued and could later belong to a stranger). No account number is shown anywhere — "coming soon" only.
   var LINKS = {
     once: 'https://buy.stripe.com/fZu4gzgO144P6qC5EL0co0c',                 // Stripe · "Bless the Pool — as much as your heart desires" (customer chooses the amount) — verified 28 Nov
     tide: { 3: 'https://buy.stripe.com/aFacN52Xb7h16qC8QX0co05', 5: 'https://buy.stripe.com/4gMaEXdBP44P3eqgjp0co06', 10: 'https://buy.stripe.com/5kQfZh55j1WH8yK2sz0co07',
@@ -619,7 +620,7 @@
       var br = h('div', { class: 'ofn-card' }, [h('h4', {}, ['🌉 ' + T('bridge.t', 'Another chain or token — Solana, Bitcoin, 60+ chains')]),
         h('p', { class: 'ofn-note', style: 'margin-top:0' }, [T('bridge.p', 'Jumper (a bridge by LI.FI) opens with the destination already filled in: whatever you send arrives as USDC in the ʻohana wallet on Base. Their fees and terms apply; you pick the token and amount there.')]),
         cta('🌉 ' + T('bridge.go', 'Open Jumper — pay from anywhere') + ' ↗', jumperUrl(0), 'gold')]); box.appendChild(br);
-      var he = h('div', { class: 'ofn-card' }, [h('h4', {}, ['ℏ ' + T('hedera', 'Hedera · HBAR')]), h('div', { class: 'ofn-addr notranslate', translate: 'no' }, [HEDERA]), h('div', { class: 'ofn-row' }, [copyBtn(HEDERA, '📋 ' + T('copy.acct', 'copy account'))])]); box.appendChild(he);
+      var he = h('div', { class: 'ofn-card ofn-soon', 'data-rail': 'hedera' }, [h('h4', {}, ['ℏ ' + T('hedera', 'Hedera · HBAR')]), h('p', { class: 'ofn-note', style: 'margin-top:0' }, [T('hedera.soon', 'Hedera: coming soon. There is no Hedera account to send to yet — please don’t send HBAR. Base USDC above works today.')])]); box.appendChild(he);
       return [box];
     }
 
